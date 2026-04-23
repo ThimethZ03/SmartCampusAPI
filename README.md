@@ -46,8 +46,6 @@ SmartCampusAPI/
         │           │   └── LoggingFilter.java
         │           ├── mapper/
         │           │   ├── GlobalExceptionMapper.java
-        │           │   ├── JsonMappingExceptionMapper.java
-        │           │   ├── JsonParseExceptionMapper.java
         │           │   ├── LinkedResourceMapper.java
         │           │   ├── RoomNotEmptyMapper.java
         │           │   └── SensorUnavailableMapper.java
