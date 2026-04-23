@@ -4,7 +4,8 @@ import com.smartcampus.config.JacksonConfiguration;
 import com.smartcampus.filter.LoggingFilter;
 import com.smartcampus.mapper.*;
 import com.smartcampus.resource.*;
-import jakarta.ws.rs.core.Application;
+import javax.ws.rs.ApplicationPath;
+import javax.ws.rs.core.Application;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -15,6 +16,7 @@ import java.util.Set;
  * Entry point for REST API
  * Registers all resources, exception mappers, filters
  */
+@ApplicationPath("/api/v1")
 public class SmartCampusApplication extends Application {
 
     @Override
@@ -31,8 +33,6 @@ public class SmartCampusApplication extends Application {
         classes.add(TestResource.class);
 
         // ===== EXCEPTION MAPPERS =====
-        classes.add(JsonParseExceptionMapper.class);
-        classes.add(JsonMappingExceptionMapper.class);
         classes.add(RoomNotEmptyMapper.class);
         classes.add(LinkedResourceMapper.class);
         classes.add(SensorUnavailableMapper.class);

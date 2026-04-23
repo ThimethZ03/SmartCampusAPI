@@ -3,9 +3,9 @@ package com.smartcampus.resource;
 import com.smartcampus.exception.RoomNotEmptyException;
 import com.smartcampus.model.Room;
 import com.smartcampus.repository.DataStore;
-import jakarta.ws.rs.*;
-import jakarta.ws.rs.core.MediaType;
-import jakarta.ws.rs.core.Response;
+import javax.ws.rs.*;
+import javax.ws.rs.core.MediaType;
+import javax.ws.rs.core.Response;
 import java.net.URI;
 import java.util.Collection;
 import java.util.HashMap;
@@ -16,7 +16,7 @@ import java.util.Map;
  * Manages /api/v1/rooms endpoint
  * Implements CRUD operations with safety constraints
  */
-@Path("/api/v1/rooms")
+@Path("/rooms")
 @Produces(MediaType.APPLICATION_JSON)
 @Consumes(MediaType.APPLICATION_JSON)
 public class RoomResource {
@@ -114,12 +114,6 @@ public class RoomResource {
     /**
      * DELETE /api/v1/rooms/{roomId}
      * Deletes room with constraint: cannot delete if room has active sensors
-     *
-     * IDEMPOTENT OPERATION:
-     * Multiple identical DELETE requests result in same final server state (room
-     * deleted)
-     * First call: 200 OK
-     * Subsequent calls: 404 Not Found (but room remains deleted - same final state)
      */
     @DELETE
     @Path("/{roomId}")

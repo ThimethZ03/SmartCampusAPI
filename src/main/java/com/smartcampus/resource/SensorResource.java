@@ -3,9 +3,9 @@ package com.smartcampus.resource;
 import com.smartcampus.exception.LinkedResourceNotFoundException;
 import com.smartcampus.model.Sensor;
 import com.smartcampus.repository.DataStore;
-import jakarta.ws.rs.*;
-import jakarta.ws.rs.core.MediaType;
-import jakarta.ws.rs.core.Response;
+import javax.ws.rs.*;
+import javax.ws.rs.core.MediaType;
+import javax.ws.rs.core.Response;
 import java.util.*;
 
 /**
@@ -13,7 +13,7 @@ import java.util.*;
  * Manages /api/v1/sensors endpoint
  * Implements CRUD operations with reference validation and filtering
  */
-@Path("/api/v1/sensors")
+@Path("/sensors")
 @Produces(MediaType.APPLICATION_JSON)
 @Consumes(MediaType.APPLICATION_JSON)
 public class SensorResource {
@@ -147,7 +147,6 @@ public class SensorResource {
      * SUB-RESOURCE LOCATOR PATTERN
      * Returns SensorReadingResource for handling
      * /api/v1/sensors/{sensorId}/readings
-     * Delegates nested resource handling to separate class
      */
     @Path("/{sensorId}/readings")
     public SensorReadingResource getSensorReadings(@PathParam("sensorId") String sensorId) {

@@ -1,10 +1,10 @@
 package com.smartcampus.resource;
 
-import jakarta.ws.rs.GET;
-import jakarta.ws.rs.Path;
-import jakarta.ws.rs.Produces;
-import jakarta.ws.rs.core.MediaType;
-import jakarta.ws.rs.core.Response;
+import javax.ws.rs.GET;
+import javax.ws.rs.Path;
+import javax.ws.rs.Produces;
+import javax.ws.rs.core.MediaType;
+import javax.ws.rs.core.Response;
 
 /**
  * Test Resource
@@ -12,16 +12,8 @@ import jakarta.ws.rs.core.Response;
  * Used ONLY for demonstration/testing purposes.
  * This endpoint intentionally throws a RuntimeException
  * to trigger the GlobalExceptionMapper.
- *
- * Purpose:
- * - Demonstrate HTTP 500 Internal Server Error
- * - Prove no stack trace is exposed to client
- * - Show secure error handling
- *
- * Endpoint:
- * GET /api/v1/test/error
  */
-@Path("/api/v1/test")
+@Path("/test")
 @Produces(MediaType.APPLICATION_JSON)
 public class TestResource {
 
@@ -38,6 +30,5 @@ public class TestResource {
         // Simulate unexpected server failure
         throw new RuntimeException("Simulated server crash");
 
-        // Note: No return needed because exception stops execution
     }
 }
